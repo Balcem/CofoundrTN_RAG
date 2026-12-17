@@ -1,0 +1,70 @@
+# CofoundrTN central configuration.
+# Environment variables (see .env.example) override infrastructure settings.
+
+company:
+  id: nexaflow
+  name: NexaFlow Tunisia
+  currency: TND
+
+synthetic_data:
+  seed: 42
+  n_customers: 950
+  start_date: "2024-01-01"
+  end_date: "2026-10-31"
+  opening_cash: 450000          # TND, cash at start_date
+  funding_rounds:                # [date, round, investor (fictional), amount TND]
+    - ["2024-12-15", "Seed", "Carthage Ventures (fictional)", 1000000]
+  # Business scenarios injected in the data (month = YYYY-MM)
+  scenarios:
+    churn_spike: "2026-03"       # competitor launch -> churn spike
+    late_payments_from: "2026-06" # growing share of late invoices
+    infra_cost_rise_from: "2026-05"
+    growth_period: ["2025-02", "2025-08"]
+    drift_from: "2026-08"        # usage behaviour shift (for drift monitoring demo)
+
+rag:
+  chunk_size: 600                # characters
+  chunk_overlap: 100
+  top_k: 5
+  candidate_k: 20
+  rrf_k: 60
+  collections:
+    regulatory: regulatory
+    internal: internal
+
+churn:
+  churn_window_days: 30          # churn = no renewal within 30 days of expiry (KKBox definition)
+  # Scale-free features so a model trained on KKBox transfers to NexaFlow
+  features: [tenure_days, price_pct, auto_renew, n_cancellations, activity_pct, activity_trend, discount_ratio]
+  test_months: 4                 # temporal split: last N months are test
+  xgboost:
+    n_estimators: 300
+    max_depth: 4
+    learning_rate: 0.05
+    subsample: 0.9
+    colsample_bytree: 0.9
+
+finetune:
+  queries_per_chunk: 3
+  epochs: 2
+  batch_size: 16
+  learning_rate: 2.0e-5
+  warmup_ratio: 0.1
+  regression_tolerance: 0.02
+
+evaluation:
+  k_values: [1, 3, 5, 10]
+  targets:
+    recall_at_5: 0.80
+    faithfulness: 0.85
+    citation_accuracy: 0.90
+    numerical_accuracy: 0.95
+    routing_accuracy: 0.90
+    median_latency_s: 15
+  ci_gate:
+    min_recall_at_5: 0.60
+    min_routing_accuracy: 0.80
+
+monitoring:
+  psi_threshold: 0.2
+  ks_pvalue: 0.01

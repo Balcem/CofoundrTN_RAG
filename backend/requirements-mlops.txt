@@ -1,0 +1,10 @@
+# MLOps tooling: data/pipeline versioning, orchestration, monitoring
+-r requirements.txt
+dvc>=3.50
+prefect>=3.0,<4
+prometheus-client>=0.20
+evidently>=0.7          # HTML drift reports (the PSI/KS monitor works without it)
+pandas>=2.2,<3          # evidently 0.7.x does not support pandas 3 yet
+skops>=0.10
+jupyter>=1.0            # notebooks/
+matplotlib>=3.8

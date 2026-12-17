@@ -1,0 +1,99 @@
+# MLOps stack: MLflow, Docker registry, Prefect (server + flows), churn API (staging + prod),
+# Prometheus, Alertmanager, Grafana.  Start: make mlops-up   (docs/mlops/DEPLOYMENT.md)
+#   MLflow http://localhost:5000   Prefect http://localhost:4200   Registry http://localhost:5001/v2/_catalog
+#   API prod http://localhost:8100/docs   API staging http://localhost:8101/docs
+#   Prometheus http://localhost:9090   Alertmanager http://localhost:9093   Grafana http://localhost:3001 (admin / admin)
+# Can be combined with the copilot stack: docker compose -f docker-compose.yml -f docker-compose.mlops.yml up -d
+x-serving: &serving
+  build: {context: ., dockerfile: docker/serve.Dockerfile}
+  restart: unless-stopped
+  volumes:
+    - monitoring:/data/monitoring        # prediction / feedback / alert logs (shared with the orchestrator)
+    - ./reports/monitoring:/app/reports/monitoring:ro
+  depends_on: [mlflow]
+
+x-mlops-env: &mlops-env
+  MLFLOW_TRACKING_URI: http://mlflow:5000
+  PREFECT_API_URL: http://prefect:4200/api
+  PREFECT_SERVER_ANALYTICS_ENABLED: "false"
+  DO_NOT_TRACK: "1"
+  EMBEDDING_BACKEND: hashing
+  SERVING_URLS: http://serving-prod:8100,http://serving-staging:8100
+
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.1.0
+    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow/mlflow.db --serve-artifacts --artifacts-destination /mlflow/artifacts
+    volumes: [mlflow:/mlflow]
+    ports: ["5000:5000"]
+
+  registry:                      # private Docker registry (CD uses ghcr.io)
+    image: registry:2
+    volumes: [registry:/var/lib/registry]
+    ports: ["5001:5000"]
+
+  prefect:
+    image: prefecthq/prefect:3-python3.12
+    command: prefect server start --host 0.0.0.0
+    environment: {PREFECT_SERVER_ANALYTICS_ENABLED: "false", PREFECT_UI_API_URL: http://localhost:4200/api}
+    volumes: [prefect:/root/.prefect]
+    ports: ["4200:4200"]
+
+  orchestrator:                  # registers the scheduled flows (weekly retraining, ingestion, hourly monitoring) and runs them
+    build: {context: ., dockerfile: docker/train.Dockerfile}
+    command: python manage.py flow serve
+    environment: *mlops-env
+    volumes: [".:/workspace", "monitoring:/workspace/data/monitoring"]
+    depends_on: [prefect, mlflow]
+    restart: unless-stopped
+
+  trainer:                       # one-shot pipeline run:  docker compose -f docker-compose.mlops.yml run --rm trainer
+    build: {context: ., dockerfile: docker/train.Dockerfile}
+    command: python manage.py pipeline --promote
+    environment: *mlops-env
+    volumes: [".:/workspace"]
+    depends_on: [mlflow]
+    profiles: [train]
+
+  serving-prod:
+    <<: *serving
+    image: ${REGISTRY:-localhost:5001}/cofoundr-serve:${PROD_TAG:-latest}
+    env_file: [configs/env/prod.env]
+    environment: {MLFLOW_TRACKING_URI: "http://mlflow:5000", MODEL_SOURCE: "${MODEL_SOURCE:-auto}"}
+    ports: ["8100:8100"]
+
+  serving-staging:
+    <<: *serving
+    image: ${REGISTRY:-localhost:5001}/cofoundr-serve:${STAGING_TAG:-latest}
+    env_file: [configs/env/staging.env]
+    environment: {MLFLOW_TRACKING_URI: "http://mlflow:5000", MODEL_SOURCE: "${MODEL_SOURCE:-auto}"}
+    ports: ["8101:8100"]
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=15d", "--web.enable-lifecycle"]
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+      - prometheus:/prometheus
+    ports: ["9090:9090"]
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml"]
+    volumes: ["./monitoring/alertmanager:/etc/alertmanager:ro"]
+    ports: ["9093:9093"]
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana:/var/lib/grafana
+    ports: ["3001:3000"]
+    depends_on: [prometheus]
+
+volumes: {mlflow: {}, registry: {}, prefect: {}, prometheus: {}, grafana: {}, monitoring: {}}

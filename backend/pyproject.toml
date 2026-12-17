@@ -1,0 +1,19 @@
+[project]
+name = "cofoundr"
+version = "1.0.0"
+description = "CofoundrTN - agentic BI and decision-support copilot for SaaS startups"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B008", "UP007", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["integration: API-level tests (endpoints, payloads, latency); run with -m integration"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning", "ignore::FutureWarning"]

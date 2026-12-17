@@ -1,0 +1,338 @@
+[
+ {
+  "id": "qa-int-01",
+  "collection": "internal",
+  "language": "fr",
+  "question": "Quel est le délai de paiement standard des factures NexaFlow ?",
+  "reference_answer": "Le délai de paiement standard est de 30 jours à compter de la date d'émission de la facture.",
+  "relevant_doc_ids": [
+   "nf_payment_terms_policy"
+  ],
+  "key_facts": [
+   "30 jours"
+  ]
+ },
+ {
+  "id": "qa-int-02",
+  "collection": "internal",
+  "language": "fr",
+  "question": "Quand l'accès d'un client est-il suspendu pour retard de paiement ?",
+  "reference_answer": "L'accès est suspendu à J+45 (après rappel à J+3, appel du CSM à J+15 et mise en demeure à J+30), après validation par la direction financière.",
+  "relevant_doc_ids": [
+   "nf_payment_terms_policy"
+  ],
+  "key_facts": [
+   "J+45"
+  ]
+ },
+ {
+  "id": "qa-int-03",
+  "collection": "internal",
+  "language": "fr",
+  "question": "Quelles pénalités de retard peuvent être appliquées et à quels clients ?",
+  "reference_answer": "Des pénalités de 1 % par mois de retard peuvent être appliquées aux clients Growth et Enterprise.",
+  "relevant_doc_ids": [
+   "nf_payment_terms_policy"
+  ],
+  "key_facts": [
+   "1 %",
+   "Growth",
+   "Enterprise"
+  ]
+ },
+ {
+  "id": "qa-int-04",
+  "collection": "internal",
+  "language": "en",
+  "question": "When is a customer considered churned?",
+  "reference_answer": "A customer that does not renew within 30 days after the expiry date is considered churned, and its data is archived.",
+  "relevant_doc_ids": [
+   "nf_subscription_agreement"
+  ],
+  "key_facts": [
+   "30 days"
+  ]
+ },
+ {
+  "id": "qa-int-05",
+  "collection": "internal",
+  "language": "en",
+  "question": "What availability does NexaFlow commit to in the subscription agreement?",
+  "reference_answer": "A monthly availability of 99.5% for the Growth and Enterprise plans.",
+  "relevant_doc_ids": [
+   "nf_subscription_agreement"
+  ],
+  "key_facts": [
+   "99.5%"
+  ]
+ },
+ {
+  "id": "qa-int-06",
+  "collection": "internal",
+  "language": "en",
+  "question": "What is the maximum commercial discount without CEO approval?",
+  "reference_answer": "Discounts may not exceed 20% of the list price without approval of the CEO.",
+  "relevant_doc_ids": [
+   "nf_subscription_agreement",
+   "nf_pricing_grid_2026"
+  ],
+  "key_facts": [
+   "20%"
+  ]
+ },
+ {
+  "id": "qa-int-07",
+  "collection": "internal",
+  "language": "fr",
+  "question": "Quel est le prix du plan Growth en 2026 et en 2025 ?",
+  "reference_answer": "Le plan Growth coûte 299 TND par mois en 2026, contre 269 TND par mois en 2025.",
+  "relevant_doc_ids": [
+   "nf_pricing_grid_2026",
+   "nf_pricing_grid_2025"
+  ],
+  "key_facts": [
+   "299",
+   "269"
+  ]
+ },
+ {
+  "id": "qa-int-08",
+  "collection": "internal",
+  "language": "fr",
+  "question": "Pourquoi les prix ont-ils augmenté en 2026 ?",
+  "reference_answer": "La hausse moyenne de 11 % par rapport à 2025 finance la nouvelle infrastructure cloud et le support client étendu.",
+  "relevant_doc_ids": [
+   "nf_pricing_grid_2026"
+  ],
+  "key_facts": [
+   "11 %",
+   "infrastructure cloud"
+  ]
+ },
+ {
+  "id": "qa-int-09",
+  "collection": "internal",
+  "language": "en",
+  "question": "How much did NexaFlow raise in its Seed round and from whom?",
+  "reference_answer": "NexaFlow raised a Seed round of 1,000,000 TND from Carthage Ventures in December 2024.",
+  "relevant_doc_ids": [
+   "nf_business_plan_2026"
+  ],
+  "key_facts": [
+   "1,000,000",
+   "Carthage Ventures"
+  ]
+ },
+ {
+  "id": "qa-int-10",
+  "collection": "internal",
+  "language": "en",
+  "question": "What is the minimum acceptable cash runway in the business plan?",
+  "reference_answer": "The minimum acceptable cash runway is 12 months; below it the board must review the hiring plan.",
+  "relevant_doc_ids": [
+   "nf_business_plan_2026"
+  ],
+  "key_facts": [
+   "12 months"
+  ]
+ },
+ {
+  "id": "qa-int-11",
+  "collection": "internal",
+  "language": "fr",
+  "question": "De combien les coûts d'infrastructure augmentent-ils à partir de mai 2026 et jusqu'à quand ?",
+  "reference_answer": "Ils augmentent d'environ 75 % pendant la double exécution des environnements ; le retour à la normale est prévu au plus tôt en janvier 2027.",
+  "relevant_doc_ids": [
+   "nf_infra_migration_memo"
+  ],
+  "key_facts": [
+   "75 %",
+   "janvier 2027"
+  ]
+ },
+ {
+  "id": "qa-int-12",
+  "collection": "internal",
+  "language": "en",
+  "question": "What did the board ask management to do in Q2 2026?",
+  "reference_answer": "Tighten the collection process, prepare a churn-prevention plan and monitor runway monthly.",
+  "relevant_doc_ids": [
+   "nf_board_report_q2_2026"
+  ],
+  "key_facts": [
+   "collection",
+   "churn-prevention"
+  ]
+ },
+ {
+  "id": "qa-int-13",
+  "collection": "internal",
+  "language": "en",
+  "question": "What are the warning signals of a customer at risk?",
+  "reference_answer": "A drop in monthly sessions of more than 30%, more than two support tickets in a month, a cancellation request and disabled auto-renewal.",
+  "relevant_doc_ids": [
+   "nf_customer_success_playbook"
+  ],
+  "key_facts": [
+   "30%",
+   "auto-renewal"
+  ]
+ },
+ {
+  "id": "qa-int-14",
+  "collection": "internal",
+  "language": "fr",
+  "question": "Au-delà de quel montant une dépense nécessite-t-elle l'accord du CEO ?",
+  "reference_answer": "Au-delà de 10 000 TND, l'accord du CEO est obligatoire (au-dessus de 2 000 TND, l'approbation du responsable financier suffit).",
+  "relevant_doc_ids": [
+   "nf_expense_policy"
+  ],
+  "key_facts": [
+   "10 000"
+  ]
+ },
+ {
+  "id": "qa-reg-01",
+  "collection": "regulatory",
+  "language": "fr",
+  "question": "Quelle est la durée maximale de validité du label startup ?",
+  "reference_answer": "Selon l'article 3 de la loi n° 2018-20, la validité du label Startup ne peut pas dépasser huit ans à compter de la date de constitution de la société.",
+  "relevant_doc_ids": [
+   "law_2018_20_fr",
+   "decree_2018_840_fr",
+   "legal_framework_startups_en"
+  ],
+  "key_facts": [
+   "huit"
+  ]
+ },
+ {
+  "id": "qa-reg-02",
+  "collection": "regulatory",
+  "language": "fr",
+  "question": "Combien de temps dure le congé pour création d'une startup ?",
+  "reference_answer": "Le congé pour création d'une startup est accordé pour une année, renouvelable une seule fois (loi 2018-20, article 8).",
+  "relevant_doc_ids": [
+   "law_2018_20_fr"
+  ],
+  "key_facts": [
+   "une année",
+   "renouvelable"
+  ]
+ },
+ {
+  "id": "qa-reg-03",
+  "collection": "regulatory",
+  "language": "fr",
+  "question": "Qui peut bénéficier de la bourse startup et pour combien de temps ?",
+  "reference_answer": "Trois au plus des fondateurs-actionnaires exerçant à plein temps dans la startup, pour une durée d'une seule année (loi 2018-20, art. 10) ; le montant est compris entre 1 000 et 5 000 dinars net par mois pour les salariés et fixé à 1 000 dinars pour les non-salariés (décret 2018-840, art. 18).",
+  "relevant_doc_ids": [
+   "law_2018_20_fr",
+   "decree_2018_840_fr",
+   "legal_framework_startups_en"
+  ],
+  "key_facts": [
+   "trois",
+   "année"
+  ]
+ },
+ {
+  "id": "qa-reg-04",
+  "collection": "regulatory",
+  "language": "fr",
+  "question": "Une startup labellisée est-elle exonérée de l'impôt sur les sociétés ?",
+  "reference_answer": "Oui : pendant la durée de validité du label, la startup est exonérée de l'impôt sur les sociétés et l'État prend en charge les cotisations patronales et salariales de sécurité sociale (loi 2018-20, article 19).",
+  "relevant_doc_ids": [
+   "law_2018_20_fr",
+   "legal_framework_startups_en"
+  ],
+  "key_facts": [
+   "exonér"
+  ]
+ },
+ {
+  "id": "qa-reg-05",
+  "collection": "regulatory",
+  "language": "fr",
+  "question": "Quels frais de brevets sont pris en charge pour les startups ?",
+  "reference_answer": "L'État prend en charge les frais d'enregistrement des brevets au niveau national, et au niveau international dans la limite des ressources disponibles (loi 2018-20, article 12).",
+  "relevant_doc_ids": [
+   "law_2018_20_fr",
+   "decree_2018_840_fr",
+   "decree_2018_841_fr",
+   "legal_framework_startups_en"
+  ],
+  "key_facts": [
+   "brevet"
+  ]
+ },
+ {
+  "id": "qa-reg-06",
+  "collection": "regulatory",
+  "language": "fr",
+  "question": "Quel est le montant maximal de l'allocation annuelle en devises pour une startup labellisée ?",
+  "reference_answer": "L'allocation annuelle maximale est fixée à cent mille dinars (100 000 DT) pour une société résidente ayant obtenu le label Startup, contre 10 000 DT pour les autres sociétés résidentes (circulaire BCT n° 2019-02).",
+  "relevant_doc_ids": [
+   "bct_circ_2019_02_fr",
+   "legal_framework_startups_en"
+  ],
+  "key_facts": [
+   "100"
+  ]
+ },
+ {
+  "id": "qa-reg-07",
+  "collection": "regulatory",
+  "language": "fr",
+  "question": "Une startup peut-elle ouvrir un compte en devises et que se passe-t-il si elle perd son label ?",
+  "reference_answer": "Oui : une startup titulaire d'un label en cours de validité peut ouvrir un « compte startup en devise » auprès d'un intermédiaire agréé, sur présentation de la décision de labellisation (circulaire BCT n° 2019-01, art. 2) ; si le label est retiré ou expire, le compte doit être clôturé sans délai.",
+  "relevant_doc_ids": [
+   "bct_circ_2019_01_fr"
+  ],
+  "key_facts": [
+   "devises"
+  ]
+ },
+ {
+  "id": "qa-reg-08",
+  "collection": "regulatory",
+  "language": "fr",
+  "question": "Quelles instances sont créées par la loi de l'investissement 2016-71 ?",
+  "reference_answer": "Le Conseil supérieur de l'investissement, l'Instance tunisienne de l'investissement (avec l'interlocuteur unique de l'investisseur) et le Fonds tunisien de l'investissement.",
+  "relevant_doc_ids": [
+   "law_2016_71_fr"
+  ],
+  "key_facts": [
+   "Conseil supérieur",
+   "Instance tunisienne de l'investissement"
+  ]
+ },
+ {
+  "id": "qa-reg-09",
+  "collection": "regulatory",
+  "language": "fr",
+  "question": "Quels droits la loi 2004-63 donne-t-elle aux personnes dont les données sont traitées ?",
+  "reference_answer": "Le droit d'accès (avec rectification et effacement), le droit d'opposition et le droit d'être informé avant la collecte ; le consentement est en principe requis.",
+  "relevant_doc_ids": [
+   "law_2004_63_fr"
+  ],
+  "key_facts": [
+   "accès",
+   "opposition"
+  ]
+ },
+ {
+  "id": "qa-reg-10",
+  "collection": "regulatory",
+  "language": "en",
+  "question": "How many startups were labelled during the first year of the Startup Act?",
+  "reference_answer": "248 Startup Labels were granted out of 416 applications between April 2019 and April 2020.",
+  "relevant_doc_ids": [
+   "startup_act_report_2019_2020_en",
+   "startup_act_report_2019_2020_fr"
+  ],
+  "key_facts": [
+   "248"
+  ]
+ }
+]

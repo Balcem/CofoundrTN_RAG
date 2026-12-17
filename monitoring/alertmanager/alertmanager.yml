@@ -1,0 +1,13 @@
+# Alerts are grouped and sent to the churn API webhook, which logs them as JSON (data/monitoring/alerts.jsonl).
+# Add an email / Slack receiver here for a real deployment.
+route:
+  receiver: churn-webhook
+  group_by: [alertname, env]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+receivers:
+  - name: churn-webhook
+    webhook_configs:
+      - url: http://serving-prod:8100/alerts
+        send_resolved: true

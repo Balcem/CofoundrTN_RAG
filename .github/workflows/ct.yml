@@ -1,0 +1,54 @@
+name: CT
+# Continuous training. Triggers:
+#  * weekly schedule
+#  * new data or new parameters pushed (data/*.dvc, params.yaml, pipeline code)
+#  * repository_dispatch "retrain" (sent by the Prefect monitoring flow when it detects drift or a
+#    performance drop, if GITHUB_REPOSITORY and GITHUB_TOKEN are set where the flow runs)
+#  * manual run
+# The pipeline runs with the versioned data (dvc pull when the DVC_REMOTE_URL secret points to a cloud remote);
+# if the candidate passes the quality gate, CD is dispatched to build, push and deploy it.
+on:
+  schedule: [{cron: "0 3 * * 1"}]
+  push:
+    branches: [main]
+    paths: ["data/*.dvc", "params.yaml", "dvc.yaml", "backend/cofoundr/pipeline/**", "backend/cofoundr/ml/**"]
+  repository_dispatch:
+    types: [retrain]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+env:
+  EMBEDDING_BACKEND: hashing
+  MLFLOW_ENABLE_TELEMETRY: "false"
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements*.txt}
+      - run: pip install -r backend/requirements-dev.txt "dvc[s3]>=3.50"
+      - name: Pull versioned data (when a cloud DVC remote is configured)
+        env: {DVC_REMOTE_URL: "${{ secrets.DVC_REMOTE_URL }}", AWS_ACCESS_KEY_ID: "${{ secrets.AWS_ACCESS_KEY_ID }}", AWS_SECRET_ACCESS_KEY: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"}
+        run: |
+          if [ -n "$DVC_REMOTE_URL" ]; then dvc remote add -d -f ci "$DVC_REMOTE_URL" && dvc pull data/incoming.dvc || true; fi
+          mkdir -p data/incoming
+      - name: Reason
+        run: echo "CT triggered by ${{ github.event_name }} ${{ toJson(github.event.client_payload) }}"
+      - name: Run the pipeline
+        run: python manage.py pipeline --no-dvc
+      - name: Quality gate
+        id: gate
+        run: |
+          python -c "import json; g=json.load(open('reports/gate.json')); print(json.dumps(g, indent=2)); open('$GITHUB_OUTPUT','a').write(f\"passed={str(g['passed']).lower()}\n\")"
+          cat reports/metrics.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: {name: ct-reports, path: reports/}
+      - name: Dispatch CD (new model)
+        if: steps.gate.outputs.passed == 'true'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run cd.yml --ref ${{ github.ref_name }} -f reason=ct

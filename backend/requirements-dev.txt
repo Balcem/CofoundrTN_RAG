@@ -1,0 +1,5 @@
+-r requirements.txt
+prometheus-client>=0.20     # serving API metrics (tests)
+skops>=0.10
+pytest>=8.0
+ruff>=0.6

@@ -1,0 +1,11 @@
+# Neural retrieval models and fine-tuning (recommended; CPU is fine for e5-small, GPU for bge-m3)
+# CPU-only torch:  pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.3
+sentence-transformers>=3.0
+# Data download helpers
+kaggle>=1.6
+py7zr>=0.21
+# Optional integrations
+langfuse>=2.50        # LLM tracing (set LANGFUSE_* variables)
+evidently>=0.7        # HTML drift report (the PSI/KS monitor works without it)
+python-docx>=1.1      # .docx ingestion

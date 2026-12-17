@@ -1,0 +1,3 @@
+# RAG corpus: PDFs are binary (no line-ending conversion on Windows), manifests keep LF
+*.pdf binary
+corpus/**/manifest.csv text eol=lf

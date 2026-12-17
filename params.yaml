@@ -1,0 +1,56 @@
+# Parameters of the reproducible churn pipeline (dvc.yaml). Change a value, then `dvc repro`:
+# DVC re-runs only the stages that depend on it, and `dvc params diff` / `dvc metrics diff` compare runs.
+data:
+  source: nexaflow            # nexaflow (synthetic, always available) | kkbox (real data, after `manage.py download-kkbox`)
+  regenerate: false           # true = rebuild the NexaFlow source database before extracting
+  incoming_dir: data/incoming # new labelled batches land here (versioned with `dvc add data/incoming`)
+  raw_path: data/raw/renewals.csv
+
+validation:
+  min_rows: 500
+  max_missing_ratio: 0.01
+  churn_rate_range: [0.02, 0.60]
+
+features:
+  list: [tenure_days, price_pct, auto_renew, n_cancellations, activity_pct, activity_trend, discount_ratio]
+  activity_trend_clip: 3.0
+  output: data/processed/features.csv
+
+split:
+  strategy: temporal          # temporal (NexaFlow: last N months = test) | stratified (KKBox)
+  test_months: 4
+  test_size: 0.2
+  seed: 42
+
+train:
+  experiment: churn-pipeline
+  candidate: xgboost          # model registered as the candidate: xgboost | logistic_regression
+  cv_folds: 5
+  seed: 42
+  logistic_regression:
+    C: 1.0
+    max_iter: 2000
+  xgboost:
+    n_estimators: 300
+    max_depth: 4
+    learning_rate: 0.05
+    subsample: 0.9
+    colsample_bytree: 0.9
+
+evaluate:
+  # quality gate: the candidate gets the MLflow alias "staging" only if it passes
+  min_roc_auc: 0.65
+  min_pr_auc: 0.20
+  # promotion rule (staging -> production): ROC-AUC must not be lower than production by more than this
+  max_regression: 0.005
+
+registry:
+  model_name: cofoundr-churn
+
+monitoring:
+  reference: test             # reference window for drift: test (most recent labelled data the model was validated on) | train
+  psi_threshold: 0.2
+  ks_pvalue: 0.01
+  drift_share_retrain: 0.3    # retrain when >= 30% of the features drift
+  min_labels_for_performance: 30
+  min_live_roc_auc: 0.65      # retrain when live ROC-AUC (on labelled feedback) drops below

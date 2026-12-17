@@ -1,0 +1,583 @@
+[
+ {
+  "id": "int-01",
+  "question": "Quel est le délai de paiement standard des factures ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_payment_terms_policy"
+  ],
+  "answer_span": "délai de paiement standard est de 30 jours"
+ },
+ {
+  "id": "int-02",
+  "question": "Quels moyens de paiement sont acceptés ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_payment_terms_policy"
+  ],
+  "answer_span": "virement bancaire, le chèque, la carte bancaire et e-dinar"
+ },
+ {
+  "id": "int-03",
+  "question": "Quand l'accès d'un client est-il suspendu pour retard de paiement ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_payment_terms_policy"
+  ],
+  "answer_span": "suspension de l'accès à J+45"
+ },
+ {
+  "id": "int-04",
+  "question": "Quelles pénalités de retard peuvent être appliquées ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_payment_terms_policy"
+  ],
+  "answer_span": "pénalités de retard de 1 % par mois"
+ },
+ {
+  "id": "int-05",
+  "question": "À partir de quel taux de factures en retard la politique de crédit est-elle revue ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_payment_terms_policy"
+  ],
+  "answer_span": "supérieur à 20 % déclenche une revue"
+ },
+ {
+  "id": "int-06",
+  "question": "Quand les factures sont-elles émises pour les abonnements annuels ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_payment_terms_policy"
+  ],
+  "answer_span": "une fois par an pour les abonnements annuels"
+ },
+ {
+  "id": "int-07",
+  "question": "When is a customer considered churned?",
+  "language": "en",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_subscription_agreement"
+  ],
+  "answer_span": "does not renew within 30 days after the expiry date"
+ },
+ {
+  "id": "int-08",
+  "question": "Do subscriptions renew automatically?",
+  "language": "en",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_subscription_agreement"
+  ],
+  "answer_span": "each subscription renews automatically"
+ },
+ {
+  "id": "int-09",
+  "question": "Is there a refund when a customer cancels?",
+  "language": "en",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_subscription_agreement"
+  ],
+  "answer_span": "no refund is granted for the remaining period"
+ },
+ {
+  "id": "int-10",
+  "question": "What availability does NexaFlow commit to?",
+  "language": "en",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_subscription_agreement"
+  ],
+  "answer_span": "monthly availability of 99.5%"
+ },
+ {
+  "id": "int-11",
+  "question": "What is the maximum discount without CEO approval according to the contract?",
+  "language": "en",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_subscription_agreement"
+  ],
+  "answer_span": "may not exceed 20% of the list price"
+ },
+ {
+  "id": "int-12",
+  "question": "How are annual subscriptions priced in the agreement?",
+  "language": "en",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_subscription_agreement"
+  ],
+  "answer_span": "billed at the price of ten months"
+ },
+ {
+  "id": "int-13",
+  "question": "Quel est le prix du plan Growth en 2026 ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_pricing_grid_2026"
+  ],
+  "answer_span": "Growth : 299 TND par mois"
+ },
+ {
+  "id": "int-14",
+  "question": "Combien coûte le plan Enterprise en 2026 ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_pricing_grid_2026"
+  ],
+  "answer_span": "Enterprise : 890 TND par mois"
+ },
+ {
+  "id": "int-15",
+  "question": "Pourquoi les prix ont-ils augmenté en 2026 ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_pricing_grid_2026"
+  ],
+  "answer_span": "finance la nouvelle infrastructure cloud"
+ },
+ {
+  "id": "int-16",
+  "question": "Quel était le prix du plan Starter en 2025 ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_pricing_grid_2025"
+  ],
+  "answer_span": "Starter : 89 TND par mois"
+ },
+ {
+  "id": "int-17",
+  "question": "Quelle remise est accordée aux startups labellisées en 2025 ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_pricing_grid_2025"
+  ],
+  "answer_span": "Remise de lancement de 10 %"
+ },
+ {
+  "id": "int-18",
+  "question": "How much did NexaFlow raise in its Seed round?",
+  "language": "en",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_business_plan_2026"
+  ],
+  "answer_span": "Seed round of 1,000,000 TND from Carthage Ventures"
+ },
+ {
+  "id": "int-19",
+  "question": "What is the minimum acceptable cash runway in the business plan?",
+  "language": "en",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_business_plan_2026"
+  ],
+  "answer_span": "minimum acceptable cash runway is 12 months"
+ },
+ {
+  "id": "int-20",
+  "question": "What is the churn objective for 2026?",
+  "language": "en",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_business_plan_2026"
+  ],
+  "answer_span": "monthly customer churn below 3%"
+ },
+ {
+  "id": "int-21",
+  "question": "What share of operating expenses do salaries represent?",
+  "language": "en",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_business_plan_2026"
+  ],
+  "answer_span": "Salaries represent about 60% of operating expenses"
+ },
+ {
+  "id": "int-22",
+  "question": "Pourquoi les coûts d'infrastructure augmentent-ils à partir de mai 2026 ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_infra_migration_memo"
+  ],
+  "answer_span": "les coûts d'infrastructure augmentent d'environ 75 %"
+ },
+ {
+  "id": "int-23",
+  "question": "Quand les coûts cloud reviendront-ils à la normale ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_infra_migration_memo"
+  ],
+  "answer_span": "au plus tôt en janvier 2027"
+ },
+ {
+  "id": "int-24",
+  "question": "Quelles actions d'optimisation des coûts cloud sont prévues ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_infra_migration_memo"
+  ],
+  "answer_span": "Réservation d'instances sur un an"
+ },
+ {
+  "id": "int-25",
+  "question": "What happened to churn in March 2026?",
+  "language": "en",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_board_report_q2_2026"
+  ],
+  "answer_span": "March 2026 showed a churn spike"
+ },
+ {
+  "id": "int-26",
+  "question": "What did the board ask management to do in Q2 2026?",
+  "language": "en",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_board_report_q2_2026"
+  ],
+  "answer_span": "tighten the collection process"
+ },
+ {
+  "id": "int-27",
+  "question": "What are the warning signals of a customer at risk?",
+  "language": "en",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_customer_success_playbook"
+  ],
+  "answer_span": "drop in monthly sessions of more than 30%"
+ },
+ {
+  "id": "int-28",
+  "question": "What retention discount can a CSM offer?",
+  "language": "en",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_customer_success_playbook"
+  ],
+  "answer_span": "one-time discount of up to 10%"
+ },
+ {
+  "id": "int-29",
+  "question": "Combien de temps les journaux d'accès sont-ils conservés ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_data_protection_policy"
+  ],
+  "answer_span": "conservés 12 mois"
+ },
+ {
+  "id": "int-30",
+  "question": "Quel est le seuil de dépense nécessitant l'accord du CEO ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_expense_policy"
+  ],
+  "answer_span": "Au-delà de 10 000 TND, l'accord du CEO est obligatoire"
+ },
+ {
+  "id": "int-31",
+  "question": "Comment sont payés les outils SaaS étrangers ?",
+  "language": "fr",
+  "collection": "internal",
+  "level": "passage",
+  "relevant_doc_ids": [
+   "nf_expense_policy"
+  ],
+  "answer_span": "carte technologique internationale"
+ },
+ {
+  "id": "reg-01",
+  "question": "Quelle est la durée de validité du label startup ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "law_2018_20_fr",
+   "decree_2018_840_fr",
+   "legal_framework_startups_en"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-02",
+  "question": "Quelles sont les obligations d'une startup pendant la validité du label ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "law_2018_20_fr",
+   "decree_2018_840_fr",
+   "legal_framework_startups_en"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-03",
+  "question": "Dans quels cas le label startup peut-il être retiré ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "law_2018_20_fr",
+   "decree_2018_840_fr"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-04",
+  "question": "Quelles conditions faut-il remplir pour obtenir le label startup ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "law_2018_20_fr",
+   "decree_2018_840_fr"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-05",
+  "question": "Quel est le rôle du comité de labélisation ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "decree_2018_840_fr"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-06",
+  "question": "Le fondateur d'une startup peut-il bénéficier d'un congé pour création d'entreprise ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "law_2018_20_fr",
+   "decree_2018_840_fr",
+   "legal_framework_startups_en"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-07",
+  "question": "Quelle bourse peut recevoir le fondateur d'une startup ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "law_2018_20_fr",
+   "decree_2018_840_fr",
+   "legal_framework_startups_en"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-08",
+  "question": "Une startup labellisée est-elle exonérée de l'impôt sur les sociétés ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "law_2018_20_fr",
+   "legal_framework_startups_en"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-09",
+  "question": "Qui prend en charge les cotisations sociales des startups labellisées ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "law_2018_20_fr",
+   "legal_framework_startups_en"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-10",
+  "question": "Quels frais de brevets sont pris en charge pour les startups ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "law_2018_20_fr",
+   "decree_2018_840_fr",
+   "decree_2018_841_fr",
+   "legal_framework_startups_en"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-11",
+  "question": "Comment ouvrir un compte startup en devises ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "bct_circ_2019_01_fr"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-12",
+  "question": "Quelles opérations peuvent créditer un compte startup en devises ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "bct_circ_2019_01_fr"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-13",
+  "question": "Quel est le montant de l'allocation annuelle en devises pour une startup labellisée ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "bct_circ_2019_02_fr",
+   "legal_framework_startups_en"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-14",
+  "question": "What document must a bank require to open a startup foreign currency account?",
+  "language": "en",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "bct_circ_2019_01_fr",
+   "bct_circ_2019_02_fr"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-15",
+  "question": "Quels sont les objectifs de la loi de l'investissement 2016-71 ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "law_2016_71_fr"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-16",
+  "question": "Quelle instance est créée par la loi de l'investissement ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "law_2016_71_fr"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-17",
+  "question": "Le traitement des données de santé nécessite-t-il une autorisation de l'instance ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "law_2004_63_fr"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-18",
+  "question": "Quels sont les droits des personnes concernées par un traitement de données personnelles ?",
+  "language": "fr",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "law_2004_63_fr"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-19",
+  "question": "How many startups were labelled during the first year of the Startup Act?",
+  "language": "en",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "startup_act_report_2019_2020_en",
+   "startup_act_report_2019_2020_fr"
+  ],
+  "answer_span": null
+ },
+ {
+  "id": "reg-20",
+  "question": "What are the main benefits of the Startup Act for investors?",
+  "language": "en",
+  "collection": "regulatory",
+  "level": "document",
+  "relevant_doc_ids": [
+   "legal_framework_startups_en",
+   "law_2018_20_fr",
+   "startup_act_report_2019_2020_en"
+  ],
+  "answer_span": null
+ }
+]

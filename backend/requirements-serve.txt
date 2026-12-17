@@ -1,0 +1,14 @@
+# Minimal runtime of the churn prediction API (docker/serve.Dockerfile). Keep scikit-learn / xgboost
+# compatible with the training environment (requirements.txt): the model is a pickled sklearn/XGBoost estimator.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pyyaml>=6.0
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+xgboost>=2.1
+joblib>=1.4
+prometheus-client>=0.20
+mlflow-skinny>=3.0,<4    # loads models:/cofoundr-churn@<alias> from the MLflow server
+skops>=0.10              # MLflow >= 3.x stores sklearn models with skops

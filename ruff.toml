@@ -1,0 +1,7 @@
+# Root ruff config, used for files outside backend/ (manage.py).
+# It reuses the backend rules. EXE is ignored because Git on Windows does not keep
+# the executable bit, so a shebang alone must not fail CI.
+extend = "backend/pyproject.toml"
+
+[lint]
+extend-ignore = ["EXE"]

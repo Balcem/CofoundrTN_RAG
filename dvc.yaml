@@ -1,0 +1,96 @@
+# Reproducible training pipeline: ingest -> validate -> featurize -> split -> train -> evaluate
+# Run everything:  dvc repro        (or: python manage.py pipeline)
+# Visualise:       dvc dag          Compare:  dvc metrics diff / dvc params diff / dvc plots diff
+stages:
+  ingest:
+    cmd: python manage.py stage ingest
+    deps:
+      - backend/cofoundr/pipeline/ingest.py
+      - backend/cofoundr/ml/features.py
+      - backend/cofoundr/data/generator.py
+      - data/incoming
+    params:
+      - data
+    outs:
+      - data/raw/renewals.csv
+
+  validate:
+    cmd: python manage.py stage validate
+    deps:
+      - backend/cofoundr/pipeline/validate.py
+      - data/raw/renewals.csv
+    params:
+      - validation
+    metrics:
+      - reports/data_validation.json:
+          cache: false
+
+  featurize:
+    cmd: python manage.py stage featurize
+    deps:
+      - backend/cofoundr/pipeline/featurize.py
+      - data/raw/renewals.csv
+      - reports/data_validation.json
+    params:
+      - features
+    outs:
+      - data/processed/features.csv
+
+  split:
+    cmd: python manage.py stage split
+    deps:
+      - backend/cofoundr/pipeline/split.py
+      - data/processed/features.csv
+    params:
+      - split
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  train:
+    cmd: python manage.py stage train
+    deps:
+      - backend/cofoundr/pipeline/train.py
+      - data/processed/train.csv
+    params:
+      - train
+      - features.list
+      - registry
+    outs:
+      - models/churn/model.joblib
+      - models/churn/baseline.joblib
+      - models/churn/model_meta.json
+    metrics:
+      - reports/train_metrics.json:
+          cache: false
+
+  evaluate:
+    cmd: python manage.py stage evaluate
+    deps:
+      - backend/cofoundr/pipeline/evaluate.py
+      - data/processed/test.csv
+      - models/churn/model.joblib
+      - models/churn/baseline.joblib
+      - models/churn/model_meta.json
+    params:
+      - evaluate
+      - registry
+    metrics:
+      - reports/metrics.json:
+          cache: false
+      - reports/gate.json:
+          cache: false
+    plots:
+      - reports/plots/roc.csv:
+          x: fpr
+          y: tpr
+          cache: false
+      - reports/plots/precision_recall.csv:
+          x: recall
+          y: precision
+          cache: false
+      - reports/plots/confusion.csv:
+          template: confusion
+          x: actual
+          y: predicted
+          cache: false

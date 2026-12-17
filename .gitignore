@@ -1,0 +1,20 @@
+# data and models are generated / downloaded: versioned by DVC (the *.dvc files and dvc.lock are committed), never by git
+/data/*
+!/data/*.dvc
+/models/*
+!/models/production/
+/models/production/*
+!/models/production/.gitkeep
+/deploy/state/
+mlruns/
+*.db
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+frontend/node_modules/
+frontend/dist/
+.DS_Store

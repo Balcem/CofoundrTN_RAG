@@ -1,0 +1,430 @@
+[
+ {
+  "id": "sc-01",
+  "question": "What is our current cash runway?",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "calculate_cash_runway"
+  ],
+  "expected_value": {
+   "tool": "calculate_cash_runway",
+   "args": {
+    "window_months": 3
+   },
+   "field": "runway_months"
+  }
+ },
+ {
+  "id": "sc-02",
+  "question": "Quel est notre runway de trésorerie actuel ?",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "calculate_cash_runway"
+  ],
+  "expected_value": {
+   "tool": "calculate_cash_runway",
+   "args": {
+    "window_months": 3
+   },
+   "field": "runway_months"
+  }
+ },
+ {
+  "id": "sc-03",
+  "question": "What is our cash balance today?",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "calculate_cash_runway"
+  ],
+  "expected_value": {
+   "tool": "calculate_cash_runway",
+   "args": {
+    "window_months": 3
+   },
+   "field": "cash_balance"
+  }
+ },
+ {
+  "id": "sc-04",
+  "question": "What was our MRR last month?",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "get_business_metrics"
+  ],
+  "expected_value": {
+   "tool": "get_business_metrics",
+   "args": {
+    "metrics": [
+     "mrr"
+    ]
+   },
+   "field": "summary.mrr.last"
+  }
+ },
+ {
+  "id": "sc-05",
+  "question": "Quel est notre MRR actuel ?",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "get_business_metrics"
+  ],
+  "expected_value": {
+   "tool": "get_business_metrics",
+   "args": {
+    "metrics": [
+     "mrr"
+    ]
+   },
+   "field": "summary.mrr.last"
+  }
+ },
+ {
+  "id": "sc-06",
+  "question": "How many active customers do we have?",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "get_business_metrics"
+  ],
+  "expected_value": {
+   "tool": "get_business_metrics",
+   "args": {
+    "metrics": [
+     "active_customers"
+    ]
+   },
+   "field": "summary.active_customers.last"
+  }
+ },
+ {
+  "id": "sc-07",
+  "question": "Combien de clients actifs avons-nous ?",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "get_business_metrics"
+  ],
+  "expected_value": {
+   "tool": "get_business_metrics",
+   "args": {
+    "metrics": [
+     "active_customers"
+    ]
+   },
+   "field": "summary.active_customers.last"
+  }
+ },
+ {
+  "id": "sc-08",
+  "question": "What were our total expenses last month?",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "get_business_metrics"
+  ],
+  "expected_value": {
+   "tool": "get_business_metrics",
+   "args": {
+    "metrics": [
+     "expenses"
+    ]
+   },
+   "field": "summary.expenses.last"
+  }
+ },
+ {
+  "id": "sc-09",
+  "question": "Compare our revenue and expenses over the last three months.",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "get_business_metrics"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-10",
+  "question": "Quelle est l'évolution du taux de churn sur les 6 derniers mois ?",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "get_business_metrics"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-11",
+  "question": "What is our ARR?",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "get_business_metrics"
+  ],
+  "expected_value": {
+   "tool": "get_business_metrics",
+   "args": {
+    "metrics": [
+     "arr"
+    ]
+   },
+   "field": "summary.arr.last"
+  }
+ },
+ {
+  "id": "sc-12",
+  "question": "How much did infrastructure cost us last month?",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "get_business_metrics"
+  ],
+  "expected_value": {
+   "tool": "get_business_metrics",
+   "args": {
+    "metrics": [
+     "infrastructure_cost"
+    ]
+   },
+   "field": "summary.infrastructure_cost.last"
+  }
+ },
+ {
+  "id": "sc-13",
+  "question": "Which customers are most likely to cancel next month?",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "predict_customer_churn"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-14",
+  "question": "Quels clients risquent de résilier leur abonnement ?",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "predict_customer_churn"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-15",
+  "question": "How many customers are at high risk of churn?",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "predict_customer_churn"
+  ],
+  "expected_value": {
+   "tool": "predict_customer_churn",
+   "args": {
+    "top_n": 10
+   },
+   "field": "population.high_risk"
+  }
+ },
+ {
+  "id": "sc-16",
+  "question": "Generate the monthly management report.",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "generate_business_report"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-17",
+  "question": "Génère le rapport de gestion du mois.",
+  "expected_agents": [
+   "analytics"
+  ],
+  "expected_tools": [
+   "generate_business_report"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-18",
+  "question": "Quel est le délai de paiement de nos factures ?",
+  "expected_agents": [
+   "knowledge"
+  ],
+  "expected_tools": [
+   "search_documents"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-19",
+  "question": "What does our contract say about cancellation?",
+  "expected_agents": [
+   "knowledge"
+  ],
+  "expected_tools": [
+   "search_documents"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-20",
+  "question": "Quel est le prix du plan Growth ?",
+  "expected_agents": [
+   "knowledge"
+  ],
+  "expected_tools": [
+   "search_documents"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-21",
+  "question": "Quelle est la durée de validité du label startup ?",
+  "expected_agents": [
+   "knowledge"
+  ],
+  "expected_tools": [
+   "search_documents"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-22",
+  "question": "Quel est le montant de l'allocation annuelle en devises d'une startup labellisée ?",
+  "expected_agents": [
+   "knowledge"
+  ],
+  "expected_tools": [
+   "search_documents"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-23",
+  "question": "What warning signals does our customer success playbook define?",
+  "expected_agents": [
+   "knowledge"
+  ],
+  "expected_tools": [
+   "search_documents"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-24",
+  "question": "Compare la grille tarifaire 2025 et 2026.",
+  "expected_agents": [
+   "knowledge"
+  ],
+  "expected_tools": [
+   "compare_documents"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-25",
+  "question": "What changed between the 2025 and 2026 pricing grids?",
+  "expected_agents": [
+   "knowledge"
+  ],
+  "expected_tools": [
+   "compare_documents"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-26",
+  "question": "Our revenue increased but our cash position is getting worse. Analyze the situation and recommend what to do.",
+  "expected_agents": [
+   "analytics",
+   "knowledge"
+  ],
+  "expected_tools": [
+   "calculate_cash_runway",
+   "get_business_metrics",
+   "search_documents"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-27",
+  "question": "Notre MRR augmente mais notre trésorerie se dégrade. Pourquoi ?",
+  "expected_agents": [
+   "analytics",
+   "knowledge"
+  ],
+  "expected_tools": [
+   "calculate_cash_runway",
+   "get_business_metrics",
+   "search_documents"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-28",
+  "question": "Is our runway above the minimum required by our business plan?",
+  "expected_agents": [
+   "analytics",
+   "knowledge"
+  ],
+  "expected_tools": [
+   "calculate_cash_runway",
+   "search_documents"
+  ],
+  "expected_value": {
+   "tool": "calculate_cash_runway",
+   "args": {
+    "window_months": 3
+   },
+   "field": "runway_months"
+  }
+ },
+ {
+  "id": "sc-29",
+  "question": "Why did our infrastructure costs increase?",
+  "expected_agents": [
+   "analytics",
+   "knowledge"
+  ],
+  "expected_tools": [
+   "get_business_metrics",
+   "search_documents"
+  ],
+  "expected_value": null
+ },
+ {
+  "id": "sc-30",
+  "question": "Is our late invoice rate above the threshold defined in our billing policy?",
+  "expected_agents": [
+   "analytics",
+   "knowledge"
+  ],
+  "expected_tools": [
+   "get_business_metrics",
+   "search_documents"
+  ],
+  "expected_value": null
+ }
+]

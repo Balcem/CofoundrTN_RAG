@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/api.ts","./src/hooks.ts","./src/main.tsx","./src/components/Logo.tsx","./src/components/ui.tsx","./src/pages/Copilot.tsx","./src/pages/Customers.tsx","./src/pages/Dashboard.tsx","./src/pages/Knowledge.tsx","./src/pages/MLOps.tsx","./src/pages/Reports.tsx"],"version":"5.9.3"}
